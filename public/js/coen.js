@@ -15,7 +15,7 @@
     const dueDateInput = document.getElementById("updateDueDate");
     const statusInput = document.getElementById("updateStatus");
 
-    // Display a message to the user
+
     function showMessage(message, type) {
         updateMessage.innerHTML = "";
 
@@ -26,7 +26,6 @@
         updateMessage.appendChild(alert);
     }
 
-    // Retrieve all tasks and populate the dropdown
     async function loadTaskOptions() {
         try {
             const response = await fetch("/api/tasks");
@@ -52,7 +51,7 @@
         }
     }
 
-    // Clear the form
+
     function clearForm() {
         updateForm.reset();
         taskIdInput.value = "";
@@ -60,14 +59,14 @@
         updateMessage.innerHTML = "";
     }
 
-    // Open the update form
+
     openButton.addEventListener("click", async () => {
         updateContainer.style.display = "block";
         clearForm();
         await loadTaskOptions();
     });
 
-    // Retrieve the selected task's details
+
     taskDropdown.addEventListener("change", async () => {
         const taskId = taskDropdown.value;
 
@@ -101,7 +100,7 @@
         }
     });
 
-    // Save the updated task
+
     updateForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -152,7 +151,7 @@
         }
     });
 
-    // Close the update form
+
     cancelButton.addEventListener("click", () => {
         updateContainer.style.display = "none";
         clearForm();
